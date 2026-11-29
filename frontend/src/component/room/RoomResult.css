@@ -78,3 +78,18 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     
 }
+@media (max-width: 768px) {
+.room-list-item {
+    display: flex;
+    flex-direction: column;
+    
+}
+.room-details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.book-now-div{
+    margin-bottom: 15px;
+}
+}
