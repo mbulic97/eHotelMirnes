@@ -7,6 +7,8 @@ import DatePicker from 'react-datepicker';
 import { useNavigate } from 'react-router-dom';
 
 const HomePage = () => {
+    const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
+    console.log("API Key exists:", Boolean(API_KEY));
     const navigate = useNavigate();
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState(null);
@@ -26,8 +28,12 @@ const HomePage = () => {
     useEffect(() => {
         const getWeather = async () => {
             try {
+                //console.log("Weather API Key:", API_KEY);
                 const response = await fetch(
-                    "https://wrd-api.fit.ba/api/Weather/Sarajevo"
+                    //"https://wrd-api.fit.ba/api/Weather/Sarajevo"
+                    "https://api.openweathermap.org/data/2.5/weather?q=Sarajevo&appid=04533b14246813ef2cbe43df12fb793d"
+                    //console.log("Weather API Key:", API_KEY);
+
                 );
                 if (!response.ok) {
                     const data = await response.json();
@@ -209,6 +215,13 @@ const HomePage = () => {
 
             <h2 className="home-services">Current Weather in <span className="eHotelMirnes-color">Sarajevo</span></h2>
             <h2>Weather</h2>
+            {/* {weather && (
+                <div className='city'>
+                    <h2>City: {weather.name}</h2>
+                    <img src={`https://flags.restcountries.com/v5/w640/${weather.sys.country.toLowerCase()}.png`} alt="" />
+
+                </div>
+            )} */}
             {weather && (
 
                 <div>
