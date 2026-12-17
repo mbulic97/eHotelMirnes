@@ -8,7 +8,6 @@ import { useNavigate } from 'react-router-dom';
 
 const HomePage = () => {
     const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
-    console.log("API Key exists:", Boolean(API_KEY));
     const navigate = useNavigate();
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState(null);
@@ -31,8 +30,7 @@ const HomePage = () => {
                 //console.log("Weather API Key:", API_KEY);
                 const response = await fetch(
                     //"https://wrd-api.fit.ba/api/Weather/Sarajevo"
-                    "https://api.openweathermap.org/data/2.5/weather?q=Sarajevo&appid=04533b14246813ef2cbe43df12fb793d"
-                    //console.log("Weather API Key:", API_KEY);
+                    `https://api.openweathermap.org/data/2.5/weather?q=Sarajevo&appid=${API_KEY}`
 
                 );
                 if (!response.ok) {
