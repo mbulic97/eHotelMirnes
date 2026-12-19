@@ -74,3 +74,8 @@
 .buttons{
     padding: 15px;
 }
+@media (max-width: 768px) {
+    .edit-room-form {
+        width: calc(95% - 20px);
+    }
+}

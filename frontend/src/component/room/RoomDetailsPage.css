@@ -107,6 +107,13 @@
     gap: 8px;
     padding-top: 5px;
 }
-
+@media (max-width: 768px) {
+    .room-details-image{
+        width: 180px;
+    }
+    .room-details-booking {
+    width: calc(85% - 20px);
+    }
+}
 
 

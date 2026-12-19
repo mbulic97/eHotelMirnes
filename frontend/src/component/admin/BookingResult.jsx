@@ -16,7 +16,7 @@ const BookingResult = ({ bookings, onDeleteBooking }) => {
 
                                 <p>Booking ID: {booking.id}</p>
                                 <p>Booking reference: {booking.bookingReference}</p>
-                                <p>Check-in:: {booking.checkInDate}</p>
+                                <p>Check-in: {booking.checkInDate}</p>
                                 <p>Check-out: {booking.checkOutDate}</p>
 
                                 <p>Booked by: {booking.user.name}</p>
