@@ -7,7 +7,9 @@ import DatePicker from 'react-datepicker';
 import { useNavigate } from 'react-router-dom';
 
 const HomePage = () => {
-    const API_KEY = process.env.REACT_APP_WEATHER_API_KEY;
+    const API_KEY = 
+    process.env.REACT_APP_WEATHER_API_KEY || 
+    process.env.WEATHER_API_KEY;
     const navigate = useNavigate();
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState(null);
@@ -27,7 +29,7 @@ const HomePage = () => {
     useEffect(() => {
         const getWeather = async () => {
             try {
-                //console.log("Weather API Key:", API_KEY);
+
                 const response = await fetch(
                     //"https://wrd-api.fit.ba/api/Weather/Sarajevo"
                     `https://api.openweathermap.org/data/2.5/weather?q=Sarajevo&appid=${API_KEY}`
