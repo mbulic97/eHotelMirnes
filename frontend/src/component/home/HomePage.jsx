@@ -8,8 +8,7 @@ import { useNavigate } from 'react-router-dom';
 
 const HomePage = () => {
     const API_KEY = 
-    process.env.REACT_APP_WEATHER_API_KEY || 
-    process.env.WEATHER_API_KEY;
+    process.env.REACT_APP_WEATHER_API_KEY
     const navigate = useNavigate();
     const [weather, setWeather] = useState(null);
     const [error, setError] = useState(null);
